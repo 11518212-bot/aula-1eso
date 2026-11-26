@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aula 1º ESO</title>
+<style>
+:root{--bg:#f5f6fb;--ink:#20243a;--muted:#69708a;--purple:#6558e8;--line:#e8e9f2;--white:#fff;--green:#19a879}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.brand{font-weight:850;font-size:20px;color:var(--purple)}.stats{display:flex;gap:10px;flex-wrap:wrap}.pill{background:#f0efff;padding:7px 11px;border-radius:20px;font-weight:700;font-size:13px}
+.layout{display:grid;grid-template-columns:230px 1fr;max-width:1200px;margin:auto;min-height:calc(100vh - 60px)}
+aside{padding:22px 14px;border-right:1px solid var(--line);background:#fff}.nav{width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:12px;font-weight:700;color:#50566e;cursor:pointer;margin:3px 0}.nav.active,.nav:hover{background:#f0efff;color:var(--purple)}
+main{padding:26px;min-width:0}.hero{background:linear-gradient(120deg,#6658e8,#958cf7);color:white;border-radius:22px;padding:25px;margin-bottom:22px}.hero h1{margin:0 0 8px;font-size:27px}.hero p{margin:0;opacity:.92}
+h2{font-size:21px;margin:22px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 3px 12px #25264a08}.card h3{margin:4px 0 7px}.muted{color:var(--muted)}.emoji{font-size:27px}.btn{border:0;background:var(--purple);color:white;border-radius:11px;padding:10px 14px;font-weight:750;cursor:pointer}.btn.secondary{background:#f0efff;color:var(--purple)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:9px;background:#ececf5;border-radius:9px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--green);width:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tag{font-size:12px;background:#f2f3f8;padding:5px 8px;border-radius:8px;color:#596078;font-weight:700}
+.hidden{display:none!important}.question{font-size:18px;font-weight:750;margin:15px 0}.answer{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer}.answer:hover{border-color:var(--purple)}.answer.correct{border-color:#19a879;background:#eaf9f3}.answer.wrong{border-color:#e15c69;background:#fff0f1}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;font:inherit}textarea{min-height:100px;resize:vertical}.chatlog{height:280px;overflow:auto;background:#f8f8fc;border-radius:12px;padding:12px;margin:12px 0}.bubble{padding:10px 12px;border-radius:12px;margin:8px 0;max-width:90%;white-space:pre-wrap}.me{background:#eae8ff;margin-left:auto}.bot{background:white;border:1px solid var(--line)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:760px){.layout{display:block}aside{display:flex;overflow:auto;gap:5px;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.nav{white-space:nowrap;width:auto;margin:0;padding:9px 11px}main{padding:16px}header{padding:12px}.stats{gap:5px}.pill{font-size:11px;padding:6px 8px}}
+</style></head>
+<body>
+<header><div class="brand">✦ Aula 1º ESO</div><div class="stats"><span class="pill">⚡ <b id="xp">0</b> XP</span><span class="pill">🔥 <b id="streak">1</b> días</span><span class="pill">🏅 Nivel <b id="level">1</b></span></div></header>
+<div class="layout">
+<aside>
+<button class="nav active" data-page="inicio">🏠 Inicio</button>
+<button class="nav" data-page="caminos">🧭 Caminos</button>
+<button class="nav" data-page="asignaturas">📚 Asignaturas</button>
+<button class="nav" data-page="examenes">📝 Exámenes</button>
+<button class="nav" data-page="juegos">🎮 Juegos</button>
+<button class="nav" data-page="tutor">🤖 Tutor IA</button>
+</aside>
+<main>
+<section id="inicio" class="page">
+<div class="hero"><h1>¡Tu aventura de aprendizaje empieza aquí!</h1><p>Estudia un poquito cada día, completa caminos y gana XP.</p></div>
+<div class="grid">
+<div class="card"><div class="emoji">🎯</div><h3>Tu objetivo de hoy</h3><p class="muted">Completa una actividad para mantener tu racha.</p><button class="btn" onclick="go('caminos')">Continuar camino</button></div>
+<div class="card"><div class="emoji">📈</div><h3>Tu progreso</h3><p><b id="xp2">0</b> XP conseguidos</p><div class="progress"><span id="bar"></span></div><small class="muted" id="leveltext">Te faltan 100 XP para el siguiente nivel.</small></div>
+<div class="card"><div class="emoji">🧠</div><h3>Repaso rápido</h3><p class="muted">Haz un mini examen de 5 preguntas.</p><button class="btn secondary" onclick="startExam('repaso')">Empezar</button></div>
+</div>
+<h2>Continúa aprendiendo</h2><div class="grid" id="homeSubjects"></div>
+</section>
+<section id="caminos" class="page hidden">
+<div class="row"><div><h2>🧭 Caminos de aprendizaje</h2><p class="muted">Desbloquea etapas y avanza paso a paso.</p></div><span class="tag">Cada etapa completada = 20 XP</span></div>
+<div class="grid" id="paths"></div>
+</section>
+<section id="asignaturas" class="page hidden"><h2>📚 Tus asignaturas</h2><p class="muted">Elige una materia para ver sus unidades y actividades.</p><div class="grid" id="subjects"></div></section>
+<section id="examenes" class="page hidden"><h2>📝 Zona de exámenes</h2><p class="muted">Practica con preguntas tipo test. Al terminar verás tu puntuación.</p><div class="grid" id="examCards"></div><div id="examArea" class="card hidden"></div></section>
+<section id="juegos" class="page hidden"><h2>🎮 Juegos para aprender</h2><div class="grid">
+<div class="card"><div class="emoji">⚡</div><h3>Reto contrarreloj</h3><p class="muted">Responde 3 preguntas seguidas.</p><button class="btn" onclick="startExam('reto')">Jugar</button></div>
+<div class="card"><div class="emoji">🧩</div><h3>Palabra secreta</h3><p class="muted">Adivina una palabra de ciencias.</p><button class="btn" onclick="wordGame()">Jugar</button><p id="wordResult"></p></div>
+<div class="card"><div class="emoji">🌟</div><h3>Reto diario</h3><p class="muted">Completa una actividad hoy.</p><button class="btn secondary" onclick="dailyReward()">Reclamar reto</button><p id="dailyResult"></p></div>
+</div></section>
+<section id="tutor" class="page hidden"><h2>🤖 Tutor de inteligencia artificial</h2><p class="muted">Pregúntame dudas de 1.º ESO, pide ejemplos o que te explique algo paso a paso.</p><div class="card"><div id="chatlog" class="chatlog"><div class="bubble bot">¡Hola! Soy tu tutor. ¿Qué estás estudiando hoy?</div></div><textarea id="question" placeholder="Ejemplo: Explícame las fracciones con un ejemplo..."></textarea><div class="row" style="margin-top:10px"><small class="muted">No escribas datos personales ni contraseñas.</small><button class="btn" onclick="askTutor()">Enviar pregunta</button></div><p id="chatStatus" class="muted"></p></div></section>
+</main></div><footer>Aula 1º ESO · Aprende a tu ritmo</footer>
+<script>
+const subjects=[
+{n:"Matemáticas",e:"➗",d:"Números, fracciones, geometría y problemas.",units:["Números naturales y enteros","Fracciones y decimales","Geometría básica"]},
+{n:"Lengua",e:"📖",d:"Comprensión, gramática y expresión escrita.",units:["Comprensión lectora","Sustantivos y adjetivos","Ortografía y escritura"]},
+{n:"Biología y Geología",e:"🌱",d:"Seres vivos, cuerpo humano y planeta Tierra.",units:["La Tierra y sus capas","Los seres vivos","El cuerpo humano"]},
+{n:"Geografía e Historia",e:"🌍",d:"Mapas, paisajes y primeras civilizaciones.",units:["La representación de la Tierra","El relieve y los paisajes","La Prehistoria"]},
+{n:"Inglés",e:"🇬🇧",d:"Vocabulary, grammar and reading.",units:["Introducing yourself","Present simple","Everyday vocabulary"]},
+{n:"Física y Química",e:"🧪",d:"Materia, mezclas y cambios.",units:["La materia","Mezclas y sustancias","Cambios físicos y químicos"]}
+];
+const exams={
+repaso:[["¿Cuánto es 7 × 8?",["54","56","64"],1],["¿Cuál es un sustantivo?",["Correr","Mesa","Rápidamente"],1],["¿Qué planeta habitamos?",["Marte","Venus","Tierra"],2],["¿Cuál es el resultado de 1/2 + 1/2?",["1","1/2","2"],0],["What does “hello” mean?",["Adiós","Hola","Gracias"],1]],
+reto:[["¿Cuánto es 9 × 6?",["42","54","63"],1],["¿Cuál es el plural de “lápiz”?",["lápizes","lápices","lápizs"],1],["¿Qué gas necesitamos para respirar?",["Oxígeno","Helio","Hidrógeno"],0]]
+};
+let state=JSON.parse(localStorage.getItem("aulaState")||'{"xp":0,"done":[],"daily":""}');
+function save(){localStorage.setItem("aulaState",JSON.stringify(state));updateStats()}
+function updateStats(){document.getElementById("xp").textContent=state.xp;document.getElementById("xp2").textContent=state.xp;let lv=Math.floor(state.xp/100)+1;document.getElementById("level").textContent=lv;document.getElementById("bar").style.width=(state.xp%100)+"%";document.getElementById("leveltext").textContent=(100-state.xp%100)+" XP para el siguiente nivel.";document.getElementById("streak").textContent=1}
+function reward(id,amount=20){if(state.done.includes(id)){alert("¡Esta actividad ya está completada!");return}state.done.push(id);state.xp+=amount;save();alert("¡Muy bien! Has ganado "+amount+" XP.")}
+function go(p){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));document.getElementById(p).classList.remove("hidden");document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===p));}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+function subjectCards(target){document.getElementById(target).innerHTML=subjects.map((s,i)=>`<div class="card"><div class="emoji">${s.e}</div><h3>${s.n}</h3><p class="muted">${s.d}</p><span class="tag">${s.units.length} unidades</span><p><button class="btn secondary" onclick="showSubject(${i})">Ver unidades</button></p></div>`).join("")}
+function showSubject(i){const s=subjects[i];document.getElementById("examArea").classList.remove("hidden");document.getElementById("examArea").innerHTML=`<h3>${s.e} ${s.n}</h3>${s.units.map((u,j)=>`<div class="row"><p>${j+1}. ${u}</p><button class="btn secondary" onclick="reward('unit-${i}-${j}')">Completar +20 XP</button></div>`).join("")}`;go("examenes")}
+function renderPaths(){document.getElementById("paths").innerHTML=subjects.map((s,i)=>`<div class="card"><div class="emoji">${s.e}</div><h3>Camino de ${s.n}</h3><p class="muted">3 etapas para dominar esta asignatura.</p>${s.units.map((u,j)=>{let id=`path-${i}-${j}`,done=state.done.includes(id);return `<div class="row"><span>${done?"✅":"🔒".replace("🔒","📍")} ${u}</span><button class="btn ${done?"secondary":""}" onclick="reward('${id}')">${done?"Hecho":"+20 XP"}</button></div>`}).join("")}</div>`).join("")}
+function renderExamCards(){document.getElementById("examCards").innerHTML=`<div class="card"><h3>🧠 Repaso general</h3><p class="muted">5 preguntas de varias asignaturas.</p><button class="btn" onclick="startExam('repaso')">Hacer examen</button></div><div class="card"><h3>⚡ Reto rápido</h3><p class="muted">3 preguntas para entrenar.</p><button class="btn" onclick="startExam('reto')">Empezar reto</button></div>`}
+let current=null,qi=0,score=0;
+function startExam(type){go("examenes");current=exams[type];qi=0;score=0;document.getElementById("examArea").classList.remove("hidden");renderQuestion()}
+function renderQuestion(){let a=document.getElementById("examArea");if(qi>=current.length){a.innerHTML=`<h3>¡Examen terminado!</h3><p>Has acertado ${score} de ${current.length}.</p><button class="btn" onclick="reward('exam-'+Date.now(),${Math.max(10,score*10)})">Guardar resultado y ganar XP</button>`;return}let q=current[qi];a.innerHTML=`<span class="tag">Pregunta ${qi+1} de ${current.length}</span><div class="question">${q[0]}</div>${q[1].map((v,i)=>`<button class="answer" onclick="answer(${i})">${v}</button>`).join("")}`}
+function answer(i){if(i===current[qi][2])score++;qi++;renderQuestion()}
+function wordGame(){let ans=prompt("Pista: es el planeta donde vivimos. ¿Qué palabra es?");let out=document.getElementById("wordResult");if(ans&&ans.trim().toLowerCase()==="tierra"){out.textContent="¡Correcto! +15 XP";state.xp+=15;save()}else out.textContent="Casi. La respuesta era TIERRA."}
+function dailyReward(){let today=new Date().toDateString(),out=document.getElementById("dailyResult");if(state.daily===today){out.textContent="Ya has reclamado el reto de hoy. ¡Vuelve mañana!";return}state.daily=today;state.xp+=10;save();out.textContent="¡Reto diario completado! +10 XP 🎉"}
+async function askTutor(){let q=document.getElementById("question").value.trim(),log=document.getElementById("chatlog"),status=document.getElementById("chatStatus");if(!q)return;log.innerHTML+=`<div class="bubble me"></div>`;log.lastElementChild.textContent=q;document.getElementById("question").value="";status.textContent="Pensando...";try{let r=await fetch("/.netlify/functions/tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q})});let data=await r.json();if(!r.ok)throw new Error(data.error||"No se pudo conectar");log.innerHTML+=`<div class="bubble bot"></div>`;log.lastElementChild.textContent=data.answer;status.textContent="";}catch(e){log.innerHTML+=`<div class="bubble bot">Todavía no está conectada la IA. Comprueba que has publicado el proyecto en Netlify y añadido GEMINI_API_KEY en las variables de entorno. También puedes seguir usando caminos y exámenes.</div>`;status.textContent="";}log.scrollTop=log.scrollHeight}
+subjectCards("subjects");subjectCards("homeSubjects");renderPaths();renderExamCards();updateStats();
+</script></body></html>

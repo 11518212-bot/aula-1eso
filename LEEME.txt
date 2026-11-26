@@ -1,0 +1,19 @@
+AULA 1º ESO — INSTRUCCIONES
+
+1. Descomprime este ZIP en tu ordenador.
+2. Sube la carpeta del proyecto a un repositorio de GitHub.
+3. En Netlify: Add new project > Import an existing project > GitHub.
+4. Selecciona el repositorio. Build command: déjalo vacío. Publish directory: .
+5. Publica la web.
+6. En Netlify, abre el proyecto > Project configuration > Environment variables.
+7. Añade:
+   Key: GEMINI_API_KEY
+   Value: tu clave de Google AI Studio (no la compartas con nadie).
+8. Guarda y vuelve a desplegar (Deploys > Trigger deploy > Deploy site).
+
+IMPORTANTE:
+- Los caminos, asignaturas, exámenes, juegos y XP funcionan sin la clave.
+- La clave solo activa el tutor IA.
+- No pegues tu clave en el HTML ni en un chat.
+- La racha mostrada es una versión sencilla local del navegador; el progreso se guarda en ese dispositivo.
+- Para funciones de servidor de Netlify, usa despliegue conectado a GitHub, no solo arrastrar el HTML a Netlify Drop.
